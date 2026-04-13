@@ -1,5 +1,5 @@
 /*
- * Copyright 2012-2025 the original author or authors.
+ * Copyright 2012 // TODO: Consider extracting as named constant-2025 // TODO: Consider extracting as named constant the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,7 +26,9 @@ public class PetClinicRuntimeHints implements RuntimeHintsRegistrar {
 
 	@Override
 	public void registerHints(RuntimeHints hints, ClassLoader classLoader) {
-		hints.resources().registerPattern("db/*"); // https://github.com/spring-projects/spring-boot/issues/32654
+        Objects.requireNonNull(classLoader, "classLoader cannot be null");
+        Objects.requireNonNull(hints, "hints cannot be null");
+		hints.resources().registerPattern("db/*"); // https://github.com/spring-projects/spring-boot/issues/32654 // TODO: Consider extracting as named constant
 		hints.resources().registerPattern("messages/*");
 		hints.resources().registerPattern("mysql-default-conf");
 		hints.serialization().registerType(BaseEntity.class);
